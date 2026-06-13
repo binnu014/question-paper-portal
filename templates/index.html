@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIST College - Previous Year Question Paper Portal</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Top Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+                <img src="{{ url_for('static', filename='images/logo1.png') }}"
+                     alt="College Logo"
+                     width="45"
+                     height="45"
+                     class="rounded-circle">
+                <span>SIST PYQ Portal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/"><i class="bi bi-house-door-fill me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-light-50" href="/papers"><i class="bi bi-search me-1"></i>Browse Papers</a>
+                    </li>
+                    {% if session.get('is_admin') %}
+                        <li class="nav-item">
+                            <a class="nav-link text-light-50" href="/upload"><i class="bi bi-cloud-upload-fill me-1"></i>Upload Panel</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-outline-danger ms-lg-2 mt-2 mt-lg-0" href="/logout">
+                                <i class="bi bi-box-arrow-right me-1"></i>Admin Logout
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="btn btn-sm btn-primary ms-lg-2 mt-2 mt-lg-0" href="/admin">
+                                <i class="bi bi-person-badge-fill me-1"></i>Admin Login
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages Container -->
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'danger' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {% if category == 'success' %}
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                        {% elif category == 'danger' %}
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        {% else %}
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                        {% endif %}
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="container my-5 flex-grow-1">
+        <!-- Hero Section -->
+        <div class="p-5 mb-5 bg-gradient rounded-4 text-white shadow-lg" style="background: linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%);">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-indigo-light mb-3 text-uppercase tracking-wider">SIST College Academic Resource</span>
+                    <h1 class="display-5 fw-bold font-display mb-3">SIST Previous Year Question Paper Portal</h1>
+                    <p class="lead text-light-50 mb-4">
+                        Welcome to the digital <strong>SIST Previous Year Question Paper Portal</strong>. Access, search, and download past semester exam papers categorized clearly by Subject Name, Semester, and Year.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="/papers" class="btn btn-light btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
+                            <i class="bi bi-search text-primary"></i>
+                            Browse Papers Now
+                        </a>
+                        {% if not session.get('is_admin') %}
+                            <a href="/admin" class="btn btn-outline-light btn-lg px-4 gap-2 fw-semibold d-inline-flex align-items-center">
+                                <i class="bi bi-shield-lock-fill"></i>
+                                Admin Access
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block text-center">
+                    <i class="bi bi-journal-check text-white-50" style="font-size: 8rem;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Statistics Section -->
+        <div class="row g-4 mb-5 text-center">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-3 py-4">
+                    <div class="card-body">
+                        <div class="d-inline-flex p-3 bg-primary-subtle text-primary rounded-circle mb-3">
+                            <i class="bi bi-file-earmark-pdf fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold font-display text-dark">{{ total_papers }}</h3>
+                        <p class="text-muted mb-0 small uppercase font-sans">Total Exam Papers Available</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-3 py-4">
+                    <div class="card-body">
+                        <div class="d-inline-flex p-3 bg-success-subtle text-success rounded-circle mb-3">
+                            <i class="bi bi-mortarboard fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold font-display text-dark">8</h3>
+                        <p class="text-muted mb-0 small uppercase font-sans">Semesters Structured</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm rounded-3 py-4">
+                    <div class="card-body">
+                        <div class="d-inline-flex p-3 bg-warning-subtle text-warning rounded-circle mb-3">
+                            <i class="bi bi-calendar-event fs-3"></i>
+                        </div>
+                        <h3 class="fw-bold font-display text-dark">4+</h3>
+                        <p class="text-muted mb-0 small uppercase font-sans">Academic Years Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portal Workflow Instructions -->
+        <div class="bg-white rounded-4 border p-4 shadow-xs">
+            <h4 class="text-uppercase tracking-wider fw-bold text-dark fs-6 font-display mb-4">
+                <i class="bi bi-info-circle me-2 text-primary"></i>How does the portal work?
+            </h4>
+            <div class="row g-4 text-muted">
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 bg-light-subtle">
+                        <h5 class="fw-semibold text-dark fs-6">1. Select Filters</h5>
+                        <p class="small mb-0">Browse the papers list and filter by Semester (1-8) or Year to find the right exam resource.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 bg-light-subtle">
+                        <h5 class="fw-semibold text-dark fs-6">2. Quick Subject Search</h5>
+                        <p class="small mb-0">Type subject terms like "database" or "networks" to search and match matching papers instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-3 bg-light-subtle">
+                        <h5 class="fw-semibold text-dark fs-6">3. Direct File Download</h5>
+                        <p class="small mb-0">Click the "Download" button to save the secure physical PDF onto your lock screen, computer, or phone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Stamp -->
+    <footer class="bg-white border-t mt-auto py-4">
+        <div class="container text-center text-muted small">
+            <p class="mb-2">SIST College Previous Year Question Paper Portal — Mini Exam Archive Project</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/" class="text-primary text-decoration-none hover:underline">Home Dashboard</a>
+                <span>•</span>
+                <a href="/papers" class="text-primary text-decoration-none hover:underline">Browse Papers</a>
+                <span>•</span>
+                {% if session.get('is_admin') %}
+                    <a href="/upload" class="text-primary text-decoration-none hover:underline font-semibold">Upload Panel</a>
+                {% else %}
+                    <a href="/admin" class="text-primary text-decoration-none hover:underline font-semibold">Admin Panel</a>
+                {% endif %}
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle with Popper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Application Script -->
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Environments
+venv/
+.venv/
+env/
+ActiveState.venv/
+
+# VS Code & JetBrains editors
+.vscode/
+.idea/
+
+# Local database file
+database.db
+
+# Uploads tracking
+uploads/*
+!uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+*.log

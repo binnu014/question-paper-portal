@@ -1,0 +1,355 @@
+/* 
+   Previous Year Question Paper Portal - Custom Styles (style.css)
+   --------------------------------------------------------------
+   This file implements a beautiful, modern academic design with rich color palettes, 
+   elegant typography, and custom visual classes tailored for the college exam archive app.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+/* --- Root variables & Custom colors --- */
+:root {
+    --primary-indigo: #4f46e5;
+    --primary-indigo-dark: #4338ca;
+    --primary-indigo-light: rgba(79, 70, 229, 0.1);
+    --secondary-slate: #0f172a;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-sans: 'Inter', sans-serif;
+}
+
+/* --- General Typography & Layout Defaults --- */
+body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc; /* Sleek off-white background */
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+}
+
+/* Ensure all display headings have crystal-clear dark text on light backgrounds */
+h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+    font-family: var(--font-heading);
+    color: var(--secondary-slate);
+    font-weight: 700;
+}
+
+/* Ensure headings inside dark sections, primary/indigo columns, or text-white containers are pure white */
+h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
+.text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6,
+.bg-indigo h1, .bg-indigo h2, .bg-indigo h3, .bg-indigo h4, .bg-indigo h5, .bg-indigo h6,
+.bg-gradient h1, .bg-gradient h2, .bg-gradient h3, .bg-gradient h4, .bg-gradient h5, .bg-gradient h6,
+.bg-primary h1, .bg-primary h2, .bg-primary h3, .bg-primary h4, .bg-primary h5, .bg-primary h6,
+.navbar-dark .navbar-brand {
+    color: #ffffff !important;
+}
+
+/* --- Custom Background Indigo & Primary Brand Colors --- */
+.bg-indigo {
+    background-color: var(--primary-indigo) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-indigo) !important;
+}
+
+/* Overriding Bootstrap Primary Colors for unified color identity */
+.text-primary {
+    color: var(--primary-indigo) !important;
+}
+
+.bg-primary-subtle {
+    background-color: var(--primary-indigo-light) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-indigo) !important;
+    border-color: var(--primary-indigo) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: var(--primary-indigo-dark) !important;
+    border-color: var(--primary-indigo-dark) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-indigo) !important;
+    border-color: var(--primary-indigo) !important;
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:active {
+    background-color: var(--primary-indigo) !important;
+    border-color: var(--primary-indigo) !important;
+    color: #ffffff !important;
+}
+
+/* --- Beautiful Navigation Highlights --- */
+.navbar {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar-brand {
+    letter-spacing: -0.01em;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+/* --- Custom Accent Buttons --- */
+.btn-indigo {
+    background-color: var(--primary-indigo) !important;
+    border-color: var(--primary-indigo) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2), 0 2px 4px -2px rgba(79, 70, 229, 0.2);
+    transition: all 0.2s ease;
+}
+
+.btn-indigo:hover {
+    background-color: var(--primary-indigo-dark) !important;
+    border-color: var(--primary-indigo-dark) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.3), 0 4px 6px -4px rgba(79, 70, 229, 0.3);
+}
+
+.btn-indigo:active {
+    transform: translateY(0);
+}
+
+/* --- File Upload Area Custom Styles --- */
+.file-uploader-zone {
+    border: 2px dashed #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.file-uploader-zone:hover {
+    border-color: var(--primary-indigo);
+    background-color: rgba(79, 70, 229, 0.02);
+}
+
+.file-uploader-zone input[type="file"] {
+    cursor: pointer;
+}
+
+/* --- Correct and High Contrast Badges in Diverse Contexts --- */
+.badge.bg-indigo-light {
+    background-color: var(--primary-indigo-light);
+    color: var(--primary-indigo);
+    font-weight: 700;
+    border: 1px solid rgba(79, 70, 229, 0.2);
+    font-size: 0.75rem;
+    padding: 0.35em 0.8em;
+}
+
+/* When the light badge goes onto a dark background (like the hero gradient or indigo headers): */
+.text-white .badge.bg-indigo-light,
+.bg-indigo .badge.bg-indigo-light,
+.bg-gradient .badge.bg-indigo-light,
+.bg-primary .badge.bg-indigo-light {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+/* --- Custom Cards Container Elements --- */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04) !important;
+}
+
+.shadow-sm {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* --- Responsive Table Styling --- */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table thead th {
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: #0f172a !important;
+    border-bottom: 0;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s ease-in-out;
+}
+
+.table tbody tr:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Max width utility for responsive filenames */
+.max-w-250 {
+    max-width: 250px;
+}
+
+.fw-mono {
+    font-family: var(--font-mono, monospace);
+}
+
+/* --- Undefined / Custom Utility Overrides for Maximum Accessibility --- */
+
+/* High contrast white text for custom navigation & descriptions on dark banners */
+.text-light-50 {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.70) !important;
+}
+
+/* Accessible secondary/slate color values */
+.text-slate-600 {
+    color: #475569 !important;
+}
+
+.text-secondary-50 {
+    color: rgba(100, 116, 139, 0.6) !important;
+}
+
+/* Tailored support for 'border-t' top borders on responsive footers */
+.border-t {
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+/* Small fonts support (Tailwind arbitrary style syntax matching) */
+.text-\[10px\] {
+    font-size: 10px !important;
+}
+
+.text-\[11px\] {
+    font-size: 11px !important;
+}
+
+/* Warm and beautiful green and gold tints for badges and counters */
+.bg-success-subtle {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+.text-success {
+    color: #059669 !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(245, 158, 11, 0.1) !important;
+}
+
+.text-warning {
+    color: #d97706 !important;
+}
+
+/* Flash alerts slide-in entry animation helper */
+@keyframes slideDownIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert {
+    animation: slideDownIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- High-Contrast & Gradient Override Accessibity Enhancements --- */
+
+/* Force high visibility for the hero's custom indigo linear gradient by overriding Bootstrap's important bg-gradient rule */
+.bg-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%) !important;
+}
+
+/* Ensure strong text inside dark/gradient sections is bright white for perfect legibility */
+.text-white strong, 
+.bg-indigo strong, 
+.bg-gradient strong, 
+.bg-primary strong {
+    color: #ffffff !important;
+}
+
+/* Elevate human-eye color contrast for all muted elements on light/off-white backgrounds */
+.text-muted {
+    color: #475569 !important; /* Elegant slate grey with 4.5+:1 WCAG AA contrast ratio */
+}
+/* ===== Premium Dashboard Card Effects ===== */
+
+.card {
+    border: none;
+    border-radius: 18px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.card h2,
+.card .display-4 {
+    font-weight: 700;
+}
+
+/* ===== Modern Buttons ===== */
+
+.btn {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== Navbar Enhancement ===== */
+
+.navbar {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== Table Hover Effect ===== */
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(79, 70, 229, 0.05);
+}
+
+/* ===== Logo Animation ===== */
+
+.navbar-brand img {
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: rotate(10deg) scale(1.1);
+}
